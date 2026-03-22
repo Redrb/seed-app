@@ -1,25 +1,94 @@
-# Laravel + Vue Starter Kit
+# Seed App
 
-## Introduction
+Este proyecto es solo un arquetipo base para crear otros proyectos. Sirve como punto de partida para nuevas aplicaciones construidas con Laravel 13 en el backend y Vue en el frontend.
 
-Our Vue starter kit provides a robust, modern starting point for building Laravel applications with a Vue frontend using [Inertia](https://inertiajs.com).
+Incluye Laravel Breeze, un starter kit ligero que proporciona la estructura inicial de autenticacion, incluyendo login, registro, recuperacion de contrasena y otras funcionalidades base para comenzar mas rapido.
 
-Inertia allows you to build modern, single-page Vue applications using classic server-side routing and controllers. This lets you enjoy the frontend power of Vue combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+## Stack
 
-This Vue starter kit utilizes Vue 3 and the Composition API, TypeScript, Tailwind, and the [shadcn-vue](https://www.shadcn-vue.com) component library.
+- Laravel 13
+- Vue 3
+- Laravel Breeze
+- Inertia.js
+- Vite
 
-## Official Documentation
+## Requerimientos
 
-Documentation for all Laravel starter kits can be found on the [Laravel website](https://laravel.com/docs/starter-kits).
+Para trabajar con este proyecto se recomienda contar con:
 
-## Contributing
+- PHP 8.3 o superior
+- Composer 2
+- Node.js 20 o superior
+- npm
+- MySQL
+- Extensiones comunes de PHP para Laravel:
+  - OpenSSL
+  - PDO
+  - Mbstring
+  - Tokenizer
+  - XML
+  - Ctype
+  - JSON
+  - BCMath
+  - Fileinfo
 
-Thank you for considering contributing to our starter kit! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Instalacion
 
-## Code of Conduct
+1. Instalar las dependencias de PHP:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+```
 
-## License
+2. Instalar las dependencias de frontend:
 
-The Laravel + Vue starter kit is open-sourced software licensed under the MIT license.
+```bash
+npm install
+```
+
+3. Crear el archivo de entorno a partir del ejemplo:
+
+```bash
+cp .env.example .env
+```
+
+En Windows PowerShell tambien puedes usar:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+4. Configurar las variables del archivo `.env`, especialmente las credenciales de base de datos para MySQL.
+
+5. Generar la clave de la aplicacion:
+
+```bash
+php artisan key:generate
+```
+
+6. Ejecutar las migraciones:
+
+```bash
+php artisan migrate
+```
+
+## Ejecucion en local
+
+Con el archivo `.env` ya configurado, levantar el proyecto en dos terminales distintas:
+
+Terminal 1:
+
+```bash
+php artisan serve
+```
+
+Terminal 2:
+
+```bash
+npm run dev
+```
+
+## Notas
+
+- El servidor de Laravel normalmente quedara disponible en `http://127.0.0.1:8000`
+- `npm run dev` se encarga de compilar y servir los assets con Vite en modo desarrollo
