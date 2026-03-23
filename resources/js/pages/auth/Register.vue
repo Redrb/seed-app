@@ -5,6 +5,7 @@ import InputLabel from '@/Components/InputLabel.vue';
 import PrimaryButton from '@/Components/PrimaryButton.vue';
 import TextInput from '@/Components/TextInput.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
+import GoogleButtonLogin from '@/Components/GoogleButtonLogin.vue';
 
 const form = useForm({
     name: '',
@@ -109,5 +110,21 @@ const submit = () => {
                 </PrimaryButton>
             </div>
         </form>
+        <div class="flex py-4">
+            <div class="size-auto grow content-center">
+                <hr class="border-1 border-gray-400" />
+            </div>
+            <div
+                class="size-auto flex-none content-center justify-center px-2 text-gray-400"
+            >
+                o inicie sesión con
+            </div>
+            <div class="size-auto grow content-center">
+                <hr class="border-1 border-gray-400" />
+            </div>
+        </div>
+        <div class="mt-4">
+            <GoogleButtonLogin />
+        </div>
     </GuestLayout>
 </template>

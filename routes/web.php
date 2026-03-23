@@ -4,6 +4,24 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use Laravel\Socialite\Socialite;
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+
+Route::get('/google-auth/redirect', function () {
+    return Socialite::driver('google')->redirect();
+});
+
+Route::get('/google-auth/callback', function () {
+    $user_google = Socialite::driver('google')->user();
+    $user = User::updateOrCreate(
+        ['google_id' => $user_google->id],
+        ['name' => $user_google->name, 'email' => $user_google->email]
+    );
+    Auth::login($user);
+    return redirect('/dashboard');
+});
+
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -24,4 +42,4 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
